@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReÚsalo Ibero</title>
+  <meta name="description" content="Marketplace de trueque para la comunidad Ibero Puebla">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f3b2e'/><path d='M9 13h14l-4-4M23 19H9l4 4' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- ============ Acceso ============ -->
+  <section id="auth-view" class="auth" hidden>
+    <div class="auth-side">
+      <div class="logo logo-light"><span class="logo-mark" data-icon="swap"></span>
+        <span class="logo-text"><b>ReÚsalo</b><small>IBERO · REUSA MEJOR</small></span></div>
+      <h1 class="display">Dale una segunda vida a lo que ya no usas</h1>
+      <p>Intercambia libros, electrónicos, material de laboratorio y más con la comunidad Ibero. Sin dinero: solo trueque.</p>
+      <ul class="auth-points">
+        <li><span data-icon="nocoin"></span>Sin dinero de por medio</li>
+        <li><span data-icon="pin"></span>Entregas dentro del campus</li>
+        <li><span data-icon="shield"></span>Solo correos @iberopuebla.mx</li>
+      </ul>
+    </div>
+    <div class="auth-main">
+      <div class="auth-card">
+        <h2 class="display">Bienvenida, bienvenido</h2>
+        <div class="segmented" role="tablist">
+          <button type="button" class="seg active" data-auth-tab="login" role="tab">Iniciar sesión</button>
+          <button type="button" class="seg" data-auth-tab="register" role="tab">Crear cuenta</button>
+        </div>
+        <form id="login-form" class="stack">
+          <label>Correo institucional<input name="email" type="email" placeholder="nombre@iberopuebla.mx" required autocomplete="username"></label>
+          <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
+          <button class="btn btn-primary btn-lg" type="submit">Entrar <span data-icon="arrow"></span></button>
+        </form>
+        <form id="register-form" class="stack" hidden>
+          <label>Nombre completo<input name="full_name" required minlength="2"></label>
+          <label>Correo institucional<input name="email" type="email" placeholder="nombre@iberopuebla.mx" required autocomplete="username"></label>
+          <label>Contraseña<input name="password" type="password" minlength="8" required autocomplete="new-password"><small>Mínimo 8 caracteres</small></label>
+          <button class="btn btn-primary btn-lg" type="submit">Crear cuenta <span data-icon="arrow"></span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Aplicación ============ -->
+  <div id="app-view" hidden>
+    <div class="announce">
+      <span><span data-icon="nocoin"></span>Sin dinero, solo trueque</span>
+      <span class="sep">|</span>
+      <span><span data-icon="pin"></span>Entregas dentro del campus</span>
+      <span class="sep">|</span>
+      <span><span data-icon="shield"></span>Solo comunidad @iberopuebla.mx</span>
+    </div>
+
+    <header class="header">
+      <div class="wrap header-main">
+        <a href="#" class="logo" data-goto="explore"><span class="logo-mark" data-icon="swap"></span>
+          <span class="logo-text"><b>ReÚsalo</b><small>IBERO · REUSA MEJOR</small></span></a>
+        <form class="search" id="search" role="search">
+          <input name="q" type="search" placeholder="Busca libros, calculadoras, ropa…" aria-label="Buscar">
+          <button type="submit" aria-label="Buscar"><span data-icon="search"></span></button>
+        </form>
+        <div class="header-actions">
+          <button class="hicon" data-goto="items"><span class="hicon-i"><span data-icon="box"></span><b class="count" id="items-count" hidden></b></span>Mis artículos</button>
+          <button class="hicon" data-goto="offers"><span class="hicon-i"><span data-icon="swap"></span><b class="count" id="offers-count" hidden></b></span>Ofertas</button>
+          <div class="hicon user-menu"><span class="hicon-i"><span data-icon="user"></span></span>
+            <span class="user-name" id="user-name"></span>
+            <button class="logout" id="logout" title="Cerrar sesión"><span data-icon="logout"></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap header-nav">
+        <button class="btn btn-dark btn-cats" data-goto="explore" data-scroll="cat-row"><span data-icon="grid"></span>Categorías</button>
+        <nav class="tabs" id="tabs">
+          <button data-view="explore" class="tab active">Inicio</button>
+          <button data-view="publish" class="tab">Publicar</button>
+          <button data-view="items" class="tab">Mis artículos</button>
+          <button data-view="offers" class="tab">Ofertas</button>
+          <button data-view="impact" class="tab">Impacto</button>
+          <button data-view="admin" class="tab" id="admin-tab" hidden>Administración</button>
+        </nav>
+        <span class="role-chip" id="user-role"></span>
+      </div>
+    </header>
+
+    <main class="wrap main">
+      <!-- ---------- Inicio ---------- -->
+      <section data-panel="explore">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">Marketplace de trueque universitario</span>
+            <h1 class="display">Reúsa. Intercambia. Repite.</h1>
+            <p>Lo que a ti ya no te sirve, a alguien más le hace falta. Publica tus artículos y cámbialos por lo que necesitas este semestre.</p>
+            <div class="hero-cta">
+              <button class="btn btn-dark btn-lg" data-goto="publish">Publicar artículo <span data-icon="arrow"></span></button>
+              <button class="btn btn-outline btn-lg" data-scroll="posts-section">Explorar</button>
+            </div>
+            <div class="trust">
+              <span><span data-icon="shield"></span>Cuentas<br>institucionales</span>
+              <span><span data-icon="pin"></span>Entrega en<br>campus</span>
+              <span><span data-icon="recycle"></span>Impacto<br>medible</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="blob blob-a"></div><div class="blob blob-b"></div>
+            <div class="obj obj-1 t-book"><span data-icon="book"></span></div>
+            <div class="obj obj-2 t-plant"><span data-icon="leaf"></span></div>
+            <div class="obj obj-3 t-tech"><span data-icon="headphones"></span></div>
+            <div class="obj obj-4 t-home"><span data-icon="sofa"></span></div>
+            <div class="obj obj-swap"><span data-icon="swap"></span></div>
+            <div class="impact-tag"><small>IMPACTO</small><b id="hero-kg">0 kg</b><small>de residuos evitados</small></div>
+          </div>
+        </div>
+
+        <div class="cat-row" id="cat-row"></div>
+
+        <section class="panel" id="posts-section">
+          <div class="panel-head">
+            <h2 class="display">Publicaciones recientes</h2>
+            <div class="chips-row" id="type-chips">
+              <button class="fchip active" data-type="">Todo</button>
+              <button class="fchip" data-type="offer">Se ofrece</button>
+              <button class="fchip" data-type="wanted">Se busca</button>
+            </div>
+          </div>
+          <p class="muted small" id="results-count"></p>
+          <div class="cards" id="posts-grid"></div>
+          <div class="pager" id="pager"></div>
+        </section>
+
+        <div class="promos">
+          <button class="promo promo-green" data-promo="offer">
+            <div><small>Se ofrece</small><h3 class="display">Encuentra algo para ti</h3><span class="link">Ver artículos <span data-icon="arrow"></span></span></div>
+            <span class="promo-art t-book"><span data-icon="book"></span></span>
+          </button>
+          <button class="promo promo-sand" data-promo="wanted">
+            <div><small>Se busca</small><h3 class="display">Ayuda a quien lo necesita</h3><span class="link">Ver pedidos <span data-icon="arrow"></span></span></div>
+            <span class="promo-art t-home"><span data-icon="hand"></span></span>
+          </button>
+          <button class="promo promo-blue" data-promo="impact">
+            <div><small>Impacto</small><h3 class="display">Mira lo que hemos reusado</h3><span class="link">Ver impacto <span data-icon="arrow"></span></span></div>
+            <span class="promo-art t-tech"><span data-icon="chart"></span></span>
+          </button>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head"><h2 class="display">¿Cómo funciona?</h2></div>
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><span class="step-i" data-icon="box"></span>
+              <h3>Registra y publica</h3><p>Da de alta un artículo que ya no uses y publícalo, o publica un pedido de lo que buscas.</p></div>
+            <div class="step"><span class="step-n">2</span><span class="step-i" data-icon="swap"></span>
+              <h3>Recibe ofertas</h3><p>Otros te ofrecen de uno a tres artículos a cambio. Tú eliges la oferta que más te convenga.</p></div>
+            <div class="step"><span class="step-n">3</span><span class="step-i" data-icon="check"></span>
+              <h3>Intercambia en el campus</h3><p>Se comparten los correos para coordinar la entrega y ambos la confirman en la plataforma.</p></div>
+          </div>
+        </section>
+
+        <div class="cta-band">
+          <span class="cta-icon" data-icon="recycle"></span>
+          <div><h2 class="display">¿Tienes algo que ya no usas?</h2>
+            <p>Cada intercambio es un objeto menos en la basura y uno menos que comprar nuevo.</p></div>
+          <button class="btn btn-mint btn-lg" data-goto="publish">Publicar ahora</button>
+        </div>
+      </section>
+
+      <!-- ---------- Publicar ---------- -->
+      <section data-panel="publish" hidden>
+        <div class="page-head"><h1 class="display">Publicar</h1><p class="muted">Ofrece uno de tus artículos o pide algo que necesitas.</p></div>
+        <div class="card narrow">
+          <div class="segmented" id="publish-type">
+            <button type="button" class="seg active" data-type="offer">Ofrezco algo</button>
+            <button type="button" class="seg" data-type="wanted">Busco algo</button>
+          </div>
+          <form id="publish-form" class="stack">
+            <label>Título<input name="title" required minlength="2" maxlength="120" placeholder="Ej. Libro de Cálculo de Stewart"></label>
+            <label>Descripción<textarea name="description" rows="3" maxlength="2000" placeholder="Estado, edición, punto de entrega en el campus…"></textarea></label>
+            <label data-only="offer">Artículo que publicas
+              <select name="item_id" data-my-items></select>
+              <small>Solo aparecen tus artículos disponibles. <a href="#" data-goto="items">Registrar uno nuevo</a></small>
+            </label>
+            <label data-only="wanted" hidden>Categoría de lo que buscas<select name="category_id" data-categories></select></label>
+            <label data-only="wanted" hidden>Lo que das a cambio (opcional)<select name="wanted_item_id" data-my-items data-optional></select></label>
+            <button class="btn btn-dark btn-lg" type="submit">Publicar</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ---------- Mis artículos ---------- -->
+      <section data-panel="items" hidden>
+        <div class="page-head"><h1 class="display">Mis artículos</h1><p class="muted">Registra los objetos que podrías intercambiar.</p></div>
+        <div class="split">
+          <form class="card stack" id="item-form">
+            <h2 class="display">Nuevo artículo</h2>
+            <label>Título<input name="title" required minlength="2" maxlength="120"></label>
+            <label>Categoría<select name="category_id" data-categories required></select></label>
+            <label>Condición
+              <select name="condition"><option value="new">Nuevo</option><option value="good" selected>Buen estado</option><option value="used">Usado</option></select>
+            </label>
+            <label>Descripción<textarea name="description" rows="3" maxlength="2000"></textarea></label>
+            <button class="btn btn-dark" type="submit">Registrar artículo</button>
+          </form>
+          <div class="list" id="items-list"></div>
+        </div>
+      </section>
+
+      <!-- ---------- Ofertas ---------- -->
+      <section data-panel="offers" hidden>
+        <div class="page-head"><h1 class="display">Ofertas y acuerdos</h1><p class="muted">Revisa lo que te ofrecen y el estado de tus propuestas.</p></div>
+        <div class="columns">
+          <div><h2 class="display col-title">Recibidas</h2><div class="list" id="received-list"></div></div>
+          <div><h2 class="display col-title">Enviadas</h2><div class="list" id="sent-list"></div></div>
+        </div>
+      </section>
+
+      <!-- ---------- Impacto ---------- -->
+      <section data-panel="impact" hidden>
+        <div class="page-head"><h1 class="display">Impacto</h1><p class="muted">Lo que la comunidad ha dejado de desechar gracias al trueque.</p></div>
+        <div class="stats" id="stats"></div>
+        <div class="card" id="impact-categories"></div>
+        <p class="muted small">Los kilogramos son una estimación basada en el peso promedio de cada categoría.</p>
+      </section>
+
+      <!-- ---------- Administración ---------- -->
+      <section data-panel="admin" hidden>
+        <div class="page-head"><h1 class="display">Administración</h1><p class="muted">Gestión de categorías del catálogo.</p></div>
+        <div class="split">
+          <form class="card stack" id="category-form">
+            <h2 class="display">Nueva categoría</h2>
+            <label>Nombre<input name="name" required minlength="2" maxlength="60"></label>
+            <label>Peso promedio (kg)<input name="avg_weight_kg" type="number" step="0.01" min="0" required></label>
+            <button class="btn btn-dark" type="submit">Crear categoría</button>
+          </form>
+          <div class="list" id="categories-list"></div>
+        </div>
+      </section>
+
+      <div class="features">
+        <div><span data-icon="nocoin"></span><b>Sin dinero</b><small>Solo intercambio de objetos</small></div>
+        <div><span data-icon="pin"></span><b>Entrega en campus</b><small>Coordinada entre las partes</small></div>
+        <div><span data-icon="shield"></span><b>Comunidad verificada</b><small>Correo institucional</small></div>
+        <div><span data-icon="recycle"></span><b>Impacto medible</b><small>Kilogramos estimados evitados</small></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div>
+          <div class="logo logo-light"><span class="logo-mark" data-icon="swap"></span>
+            <span class="logo-text"><b>ReÚsalo</b><small>IBERO · REUSA MEJOR</small></span></div>
+          <p>Plataforma de trueque para la comunidad de la Universidad Iberoamericana Puebla.</p>
+        </div>
+        <div><h4>Explorar</h4><a href="#" data-goto="explore">Inicio</a><a href="#" data-promo="offer">Se ofrece</a><a href="#" data-promo="wanted">Se busca</a><a href="#" data-goto="impact">Impacto</a></div>
+        <div><h4>Tu cuenta</h4><a href="#" data-goto="items">Mis artículos</a><a href="#" data-goto="offers">Ofertas</a><a href="#" data-goto="publish">Publicar</a></div>
+        <div><h4>Proyecto</h4><a href="/docs" target="_blank" rel="noopener">Documentación de la API</a><a href="/redoc" target="_blank" rel="noopener">ReDoc</a><span>LIIS1217 · Otoño 2026</span></div>
+      </div>
+      <div class="wrap footer-bottom">© 2026 ReÚsalo Ibero · Proyecto académico de Tópicos Avanzados de Cómputo</div>
+    </footer>
+  </div>
+
+  <!-- Modal para ofertar -->
+  <dialog id="offer-dialog">
+    <form method="dialog" id="offer-form" class="stack">
+      <h2 class="display">Hacer una oferta</h2>
+      <p class="muted" id="offer-target"></p>
+      <fieldset><legend>Elige de 1 a 3 de tus artículos</legend><div id="offer-items" class="checks"></div></fieldset>
+      <label>Mensaje (opcional)<textarea name="message" rows="2" maxlength="1000"></textarea></label>
+      <div class="row-end">
+        <button class="btn btn-outline" value="cancel" formnovalidate>Cancelar</button>
+        <button class="btn btn-dark" value="send" id="offer-submit">Enviar oferta</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
